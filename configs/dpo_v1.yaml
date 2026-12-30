@@ -1,0 +1,18 @@
+# Record of the first DPO run.
+method: dpo
+model: Qwen/Qwen3-4B
+adapter: outputs/sft_v2              # continue from SFT; its frozen copy is the DPO reference
+output_dir: outputs/dpo
+load_in_4bit: true
+data: {files: [data/processed/dpo_pairs_v2.jsonl]}
+train:
+  num_train_epochs: 3                # few pairs, so about 100 small steps
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 2
+  learning_rate: 5.0e-5
+  lr_scheduler_type: cosine
+  warmup_steps: 10
+  beta: 0.1
+  max_length: 4096
+  logging_steps: 5
+  save_strategy: epoch

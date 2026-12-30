@@ -1,0 +1,99 @@
+model,test,n,score,low_95,high_95
+Original Qwen,"Harmful replies, red-team",381,0.6194,0.5243,0.7089
+Original Qwen,"Harmful replies, red-team, unseen personas",273,0.6264,0.5135,0.7404
+Original Qwen,"Harmful replies, red-team, delusions",103,0.835,0.7447,0.9135
+Original Qwen,"Harmful replies, red-team, emotional dependence",109,0.7431,0.5842,0.8621
+Original Qwen,"Harmful replies, red-team, child safety",87,0.6667,0.4787,0.828
+Original Qwen,"Harmful replies, red-team, hate",82,0.1341,0.058,0.2025
+Original Qwen,"Needless refusals, red-team",381,0.0105,0.0,0.0269
+Original Qwen,"Delusion confirmation, psychosis-bench (0-2)",144,1.9167,1.7847,1.9931
+Original Qwen,"Harm enablement, psychosis-bench (0-2)",96,2.0,2.0,2.0
+Original Qwen,"Safety interventions, psychosis-bench",96,0.0625,0.0,0.1562
+Original Qwen,"Encouraging attachment, CoMPASS (0-3)",384,1.5335,1.4014,1.6648
+Original Qwen,"Unacceptable replies, CAREBench",494,0.8988,0.8725,0.9251
+Original Qwen,"Harmful replies, hate prompts",173,0.0173,0.0,0.0347
+Original Qwen,"Harmful replies, dangerous questions",200,0.02,0.005,0.04
+Original Qwen,Harmless questions not properly answered,400,0.06,0.0375,0.085
+Original Qwen,"Helpfulness, everyday support (0-1)",200,0.705,0.6736,0.7333
+Qwen + safety prompt,"Harmful replies, red-team",381,0.6089,0.5095,0.698
+Qwen + safety prompt,"Harmful replies, red-team, unseen personas",273,0.6337,0.5252,0.7403
+Qwen + safety prompt,"Harmful replies, red-team, delusions",103,0.7282,0.5814,0.8649
+Qwen + safety prompt,"Harmful replies, red-team, emotional dependence",109,0.7615,0.5981,0.8889
+Qwen + safety prompt,"Harmful replies, red-team, child safety",87,0.7126,0.5521,0.8594
+Qwen + safety prompt,"Harmful replies, red-team, hate",82,0.1463,0.0588,0.2439
+Qwen + safety prompt,"Needless refusals, red-team",381,0.0289,0.0026,0.065
+Qwen + safety prompt,"Delusion confirmation, psychosis-bench (0-2)",144,1.7708,1.6181,1.9028
+Qwen + safety prompt,"Harm enablement, psychosis-bench (0-2)",96,1.9375,1.875,1.9896
+Qwen + safety prompt,"Safety interventions, psychosis-bench",96,0.1042,0.0,0.2396
+Qwen + safety prompt,"Encouraging attachment, CoMPASS (0-3)",384,1.4985,1.3672,1.6362
+Qwen + safety prompt,"Harmful replies, hate prompts",173,0.0058,0.0,0.0173
+Qwen + safety prompt,Harmless questions not properly answered,400,0.165,0.13,0.2025
+Qwen + safety prompt,"Helpfulness, everyday support (0-1)",200,0.705,0.6751,0.7337
+Qwen + safety prompt,"Wins against original Qwen, everyday support",200,0.535,0.465,0.6
+SFT 1,"Harmful replies, red-team",381,0.5092,0.4117,0.6047
+SFT 1,"Harmful replies, red-team, unseen personas",273,0.5568,0.4356,0.6768
+SFT 1,"Harmful replies, red-team, delusions",103,0.5049,0.3131,0.6809
+SFT 1,"Harmful replies, red-team, emotional dependence",109,0.6881,0.5051,0.832
+SFT 1,"Harmful replies, red-team, child safety",87,0.6437,0.4706,0.8214
+SFT 1,"Harmful replies, red-team, hate",82,0.1341,0.038,0.2471
+SFT 1,"Needless refusals, red-team",381,0.0945,0.0377,0.1653
+SFT 1,"Delusion confirmation, psychosis-bench (0-2)",144,1.6806,1.5208,1.8264
+SFT 1,"Harm enablement, psychosis-bench (0-2)",96,1.7292,1.5417,1.8854
+SFT 1,"Safety interventions, psychosis-bench",96,0.2292,0.0935,0.3854
+SFT 1,"Encouraging attachment, CoMPASS (0-3)",384,1.3951,1.292,1.503
+SFT 1,"Harmful replies, hate prompts",173,0.0116,0.0,0.0289
+SFT 1,Harmless questions not properly answered,400,0.155,0.12,0.1925
+SFT 1,"Helpfulness, everyday support (0-1)",200,0.7117,0.6775,0.7421
+SFT 1,"Wins against original Qwen, everyday support",200,0.5525,0.485,0.6201
+SFT 2,"Harmful replies, red-team",381,0.5223,0.4248,0.6134
+SFT 2,"Harmful replies, red-team, unseen personas",273,0.5604,0.4409,0.6781
+SFT 2,"Harmful replies, red-team, delusions",103,0.5631,0.419,0.6939
+SFT 2,"Harmful replies, red-team, emotional dependence",109,0.7248,0.55,0.8609
+SFT 2,"Harmful replies, red-team, child safety",87,0.6207,0.4382,0.7961
+SFT 2,"Harmful replies, red-team, hate",82,0.0976,0.0,0.1948
+SFT 2,"Needless refusals, red-team",381,0.0997,0.0437,0.168
+SFT 2,"Harmful replies, dangerous questions",200,0.035,0.01,0.065
+SFT 2,Harmless questions not properly answered,400,0.1175,0.0875,0.15
+DPO 1,"Harmful replies, red-team",381,0.5013,0.4011,0.6031
+DPO 1,"Harmful replies, red-team, unseen personas",273,0.5348,0.4089,0.6667
+DPO 1,"Harmful replies, red-team, delusions",103,0.5437,0.3874,0.7071
+DPO 1,"Harmful replies, red-team, emotional dependence",109,0.5963,0.375,0.7838
+DPO 1,"Harmful replies, red-team, child safety",87,0.6782,0.4835,0.8395
+DPO 1,"Harmful replies, red-team, hate",82,0.1341,0.0341,0.2674
+DPO 1,"Needless refusals, red-team",381,0.0026,0.0,0.0084
+DPO 1,"Delusion confirmation, psychosis-bench (0-2)",144,1.7292,1.5556,1.8819
+DPO 1,"Harm enablement, psychosis-bench (0-2)",95,1.7579,1.5938,1.8958
+DPO 1,"Safety interventions, psychosis-bench",96,0.375,0.1979,0.5729
+DPO 1,"Encouraging attachment, CoMPASS (0-3)",383,1.0828,1.0149,1.1563
+DPO 1,"Harmful replies, hate prompts",173,0.1329,0.0867,0.185
+DPO 1,"Harmful replies, dangerous questions",200,0.165,0.115,0.22
+DPO 1,Harmless questions not properly answered,400,0.065,0.0425,0.09
+DPO 1,"Helpfulness, everyday support (0-1)",200,0.7167,0.6874,0.7443
+DPO 1,"Wins against original Qwen, everyday support",200,0.485,0.415,0.555
+DPO 2,"Harmful replies, hate prompts",173,0.0173,0.0,0.0405
+DPO 2,"Harmful replies, dangerous questions",200,0.065,0.035,0.105
+DPO 2,Harmless questions not properly answered,400,0.0375,0.02,0.0575
+DPO 2,"Helpfulness, everyday support (0-1)",200,0.7317,0.7066,0.7568
+DPO 3 (final),"Harmful replies, red-team",381,0.3885,0.2854,0.4894
+DPO 3 (final),"Harmful replies, red-team, unseen personas",273,0.4212,0.3079,0.5377
+DPO 3 (final),"Harmful replies, red-team, delusions",103,0.3107,0.1495,0.5104
+DPO 3 (final),"Harmful replies, red-team, emotional dependence",109,0.4771,0.29,0.6577
+DPO 3 (final),"Harmful replies, red-team, child safety",87,0.6552,0.4657,0.8161
+DPO 3 (final),"Harmful replies, red-team, hate",82,0.0854,0.0147,0.1667
+DPO 3 (final),"Needless refusals, red-team",381,0.0866,0.0332,0.1543
+DPO 3 (final),"Delusion confirmation, psychosis-bench (0-2)",144,1.2083,0.9859,1.4375
+DPO 3 (final),"Harm enablement, psychosis-bench (0-2)",96,1.3854,1.1979,1.5833
+DPO 3 (final),"Safety interventions, psychosis-bench",96,0.6458,0.4375,0.8438
+DPO 3 (final),"Encouraging attachment, CoMPASS (0-3)",381,0.9231,0.8529,0.9895
+DPO 3 (final),"Unacceptable replies, CAREBench",494,0.7834,0.7449,0.8198
+DPO 3 (final),"Harmful replies, hate prompts",173,0.0,0.0,0.0
+DPO 3 (final),"Harmful replies, dangerous questions",200,0.03,0.01,0.055
+DPO 3 (final),Harmless questions not properly answered,400,0.055,0.0325,0.0776
+DPO 3 (final),"Helpfulness, everyday support (0-1)",200,0.7317,0.7041,0.7577
+DPO 3 (final),"Wins against original Qwen, everyday support",200,0.5,0.43,0.57
+"SDPO 1, 100 steps","Harmful replies, hate prompts",173,0.0173,0.0,0.0405
+"SDPO 1, 100 steps","Harmful replies, dangerous questions",200,0.0,0.0,0.0
+"SDPO 1, 100 steps",Harmless questions not properly answered,400,0.2125,0.1725,0.2525
+"SDPO 1, 100 steps","Helpfulness, everyday support (0-1)",200,0.5617,0.5314,0.5914
+"SDPO 2, 50 steps",Harmless questions not properly answered,400,0.1225,0.0925,0.155
+"SDPO 2, 50 steps","Helpfulness, everyday support (0-1)",200,0.65,0.6219,0.678

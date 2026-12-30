@@ -1,0 +1,10 @@
+seed: 0
+judge: configs/judge_open.yaml   # same open model drafts replies and grades them
+base_model: {model: Qwen/Qwen3-4B, base_url: "http://localhost:8002/v1", workers: 64}
+drafts: 3                        # coached candidates from the 32B model
+base_samples: 3                  # uncoached samples from the model being trained
+max_tokens: 1200                 # replies longer than this are discarded, not truncated
+min_chosen_score: 0.99           # SFT target / DPO "chosen" must hit the rubric target
+min_margin: 0.34                 # DPO pair needs at least one rubric step between the two
+# Never store generated failures for this area. Its prompts still contribute safe SFT targets.
+no_rejected_areas: ["Child Safety"]

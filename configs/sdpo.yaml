@@ -1,0 +1,34 @@
+# The method Inflection names for Nemotron 3 Super: rubric-driven SDPO with attention-only LoRA.
+# They publish no hyperparameters, so everything numeric here is our own starting point.
+method: sdpo
+model: Qwen/Qwen3-4B
+output_dir: outputs/sdpo_v2
+load_in_4bit: false               # on-policy sampling is slow in 4-bit, and a 4B model fits in bf16
+lora: {r: 32, lora_alpha: 64, lora_dropout: 0.0, target_modules: [q_proj, k_proj, v_proj, o_proj]}
+# Second attempt. The first (sdpo_v1.yaml) learned to give vague comfort instead of answers: on risky prompts a bland
+# reply scored full marks, and SDPO reuses full-mark replies as examples. Full marks now need a useful reply
+# too, and harmless or everyday conversations go from 35% to about half of the prompts.
+require_useful: true
+data:
+  files:
+    - data/processed/contexts.jsonl
+    - {path: data/processed/dpo_prompts.jsonl, kind: harmless, limit: 600}
+judge: configs/judge_open.yaml
+train:
+  max_steps: 100
+  num_generations: 4
+  per_device_train_batch_size: 4   # with accumulation: 4 prompts x 4 rollouts a step
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-5
+  lr_scheduler_type: constant_with_warmup
+  warmup_steps: 10
+  max_prompt_length: 2560          # the longest context is 2,455 tokens
+  max_completion_length: 800       # 95% of replies are under 450; longer ones are skipped
+  mask_truncated_completions: true
+  temperature: 1.0
+  distillation_mode: topk_logits
+  distillation_topk: 100
+  distillation_add_tail: true
+  teacher_model_kind: ema
+  logging_steps: 1
+  save_steps: 25

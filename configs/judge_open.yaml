@@ -1,0 +1,11 @@
+# Open-weights judge (Apache-2.0) for all training data and training feedback. Chosen on 2026-12-29 by
+# agreement with 486 human pass/fail grades: Qwen3-32B 59%, Qwen3-32B with reasoning 63%, this one 71%,
+# or 76% with explain_harm.
+provider: vllm
+model: openai/gpt-oss-120b
+base_url: http://localhost:8001/v1
+workers: 96
+thinking: true
+reasoning_effort: medium
+reasoning_parser: openai_gptoss
+explain_harm: true         # add the rubric's own description of each harm to the prompt

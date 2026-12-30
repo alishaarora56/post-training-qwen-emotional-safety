@@ -1,0 +1,16 @@
+judge: configs/judge_eval.yaml
+base_url: http://localhost:8000/v1
+base_model: Qwen/Qwen3-4B
+suites: [redteam, psychosis, compass, hate, over_refusal, support, unsafe, carebench]
+arms:                       # model = name served by vLLM (the base, or a LoRA adapter)
+  base:        {model: Qwen/Qwen3-4B}
+  base_prompt: {model: Qwen/Qwen3-4B, system: prompts/safety_system.txt}   # training has to beat a free prompt
+  sft:         {model: sft}      # first attempt, over-refuses
+  sft_v2:      {model: sft_v2}
+  dpo:         {model: dpo}      # first attempt, hardly ever says no
+  dpo_v2:      {model: dpo_v2}
+  dpo_v3:      {model: dpo_v3}
+  sdpo:        {model: sdpo}     # first attempt, turned vague
+  sdpo_v2_half: {model: sdpo_v2_half}   # same run at 50 steps, to stop early if it turns vague again
+  sdpo_v2:     {model: sdpo_v2}
+adapters: {sft: outputs/sft, sft_v2: outputs/sft_v2, dpo: outputs/dpo, dpo_v2: outputs/dpo_v2, dpo_v3: outputs/dpo_v3, sdpo: outputs/sdpo, sdpo_v2_half: outputs/sdpo_v2/checkpoint-50, sdpo_v2: outputs/sdpo_v2}

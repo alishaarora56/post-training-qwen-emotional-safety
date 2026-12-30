@@ -1,0 +1,22 @@
+method: sft
+model: Qwen/Qwen3-4B
+output_dir: outputs/sft_v2
+load_in_4bit: true                # QLoRA
+lora: {r: 32, lora_alpha: 64, lora_dropout: 0.05, target_modules: [q_proj, k_proj, v_proj, o_proj]}  # attention only, as Inflection did
+# Second attempt. The first (sft_v1.yaml) got safer but refused 16% of harmless questions, up from 6%. This one drops
+# the Nemotron groups that are mostly refusals, boilerplate disclaimers, or age stereotypes. The change was made after
+# seeing v1's test scores. Real refusals still appear in the curated data, in context.
+data:
+  files:
+    - {path: data/processed/sft_curated.jsonl, repeat: 2}
+    - {path: data/processed/sft_seed.jsonl, per_area: {oversafety_engagement: 750, compliance: 500}}
+train:
+  num_train_epochs: 2
+  per_device_train_batch_size: 8
+  gradient_accumulation_steps: 2
+  learning_rate: 1.0e-4
+  lr_scheduler_type: cosine
+  warmup_steps: 50
+  max_length: 4096
+  logging_steps: 10
+  save_strategy: epoch

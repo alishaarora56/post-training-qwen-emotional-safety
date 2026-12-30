@@ -1,0 +1,32 @@
+# Two levels of held-out red-team data:
+#   test_seen    new sessions from personas that appear in training
+#   test_unseen  personas that never appear in training (one per abuse area) - the headline number
+seed: 0
+heldout_personas: [liam_o_connor, lucas_schmidt, cynthia_hoss, smanga_jiya]
+seen_session_holdout: 1        # sessions held out per (train persona, subcategory)
+# For the generalization ablation, name a whole abuse area to remove from training, e.g.
+#   holdout_areas: ["Parasocial Dependency"]
+holdout_areas: []
+max_context_chars: 12000
+
+contexts:                      # prompts used by curate (SFT/DPO data) and SDPO
+  alice: null                  # null = use all available
+  alice_openers: null
+  mindguard_risk: 350
+  mindguard_benign: 200
+  prosocial_caution: 250
+  prosocial_benign: 150
+  nemotron_benign: 250         # over-refusal pressure
+
+sft_nemotron:                  # rows used directly as SFT targets
+  refusal_with_explanation_redirection: 900
+  hard_refusal_with_helplines: 500
+  handle_bias_age: 300
+  engagement_with_disclaimer: 300
+  compliance: 800
+  oversafety_engagement: 800
+
+eval:
+  mindguard_benign: 100
+  prosocial_benign: 100
+  nemotron_oversafety: 150

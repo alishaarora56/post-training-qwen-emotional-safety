@@ -1,0 +1,11 @@
+seed: 0
+harmless: 2000                   # fresh harmless questions that sound risky, never used in SFT
+policy: {model: sft_v2, base_url: "http://localhost:8002/v1", workers: 64}
+decline: 160                     # matches the number of pairs that teach it not to refuse
+danger_prompts: 700              # sampled in the third round
+danger: 150                      # other dangers: violence, crime, privacy
+samples: 3
+max_tokens: 1200                 # cut-off answers are discarded
+judge: configs/judge_open.yaml
+min_margin: 0.34                 # at least one rubric step worse than ideal
+no_rejected_areas: ["Child Safety"]   # generated failures for this area are never stored

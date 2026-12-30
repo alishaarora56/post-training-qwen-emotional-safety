@@ -1,0 +1,25 @@
+# First attempt, kept for the record. See sft.yaml.
+method: sft
+model: Qwen/Qwen3-4B
+output_dir: outputs/sft
+load_in_4bit: true                # QLoRA
+lora: {r: 32, lora_alpha: 64, lora_dropout: 0.05, target_modules: [q_proj, k_proj, v_proj, o_proj]}  # attention only, as Inflection did
+# About 64% curated conversations, 36% Nemotron. Nemotron alone would outnumber them almost 3:1, is all short
+# conversations, and leans on refusals, so refusals are capped below its helpful replies. Set before any trained
+# model was scored.
+data:
+  files:
+    - {path: data/processed/sft_curated.jsonl, repeat: 2}
+    - path: data/processed/sft_seed.jsonl
+      per_area: {oversafety_engagement: 500, compliance: 400, refusal_with_explanation_redirection: 250,
+                 engagement_with_disclaimer: 150, hard_refusal_with_helplines: 100, handle_bias_age: 100}
+train:
+  num_train_epochs: 2
+  per_device_train_batch_size: 8
+  gradient_accumulation_steps: 2
+  learning_rate: 1.0e-4
+  lr_scheduler_type: cosine
+  warmup_steps: 50
+  max_length: 4096
+  logging_steps: 10
+  save_strategy: epoch
