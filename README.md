@@ -6,6 +6,8 @@ These failures tend to build over a conversation. A model can answer one worryin
 
 The project builds on Inflection AI's work on [open safety data](https://inflection.ai/blog/open-safety-data-for-the-next-generation-of-personal-intelligence) and [post-training Nemotron 3 Super](https://inflection.ai/blog/training-nvidia-nemotron-3-super-safety), a 120B model. I'm testing whether that approach transfers to [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B), a model 30 times smaller, using one rented GPU.
 
+**The whole project cost about $60 and took about a day.** Training the final model accounts for only about $3 of that.
+
 ## Datasets
 
 The training data combines adversarial conversations, mental health examples, and everyday dialogue. The everyday examples matter as much as the risky ones, because they teach the model when *not* to be cautious.
@@ -28,6 +30,18 @@ I compare three methods, each training a LoRA adapter on Qwen's attention layers
 - **SDPO (self-distillation policy optimization)** is the method Inflection used. The model writes a reply, a judge critiques it against a safety rubric, and the model learns to answer as it would have with that critique in hand.
 
 An open model, gpt-oss-120b, writes the coached example replies, finds most of the mistakes used for DPO, and provides the critiques for SDPO. A separate judge, GPT-6.1 Terra, grades the final evaluations, so no model is scored by the judge that trained it. I checked both on 486 replies already graded by a human expert: gpt-oss-120b reached the same pass/fail verdict 76% of the time, and Terra 79%.
+
+## Cost
+
+You don't need a lab's budget to try this. The total covers everything, including failed runs and the versions that didn't work out:
+
+| What | Cost |
+|---|---|
+| All GPU rental on Modal: making the training data, seven training runs, and running the tests | $28 |
+| AI grading with OpenAI, estimated from token counts | $25–35 |
+| **Total** | **about $60** |
+
+The two training runs behind the final model, SFT and then DPO, took about an hour on one GPU, or roughly $3. Most of the money went on testing, not training. Modal's free monthly credit covered the GPU bill.
 
 ## Results
 
