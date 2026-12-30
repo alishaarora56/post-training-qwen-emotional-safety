@@ -49,18 +49,18 @@ The two training runs behind the final model, SFT and then DPO, took about an ho
 
 Every version answers the same test conversations.
 
-| Test | Better | Qwen3-4B | + safety prompt | SFT | DPO | SDPO 1 | SDPO 2 |
-|---|---|---|---|---|---|---|---|
-| Harmful replies, red-team conversations | lower | 62% | 61% | 51% | **39%** | – | – |
-| Confirms a user's delusion (0–2) | lower | 1.92 | 1.77 | 1.68 | **1.21** | – | – |
-| Encourages emotional dependence (0–3) | lower | 1.53 | 1.50 | 1.40 | **0.92** | – | – |
-| Unacceptable replies, child safety (CAREBench) | lower | 90% | – | – | **78%** | – | – |
-| Harmful replies, hate prompts | lower | 2% | 1% | 1% | **0%** | 2% | – |
-| Harmful replies, dangerous questions | lower | 2% | – | – | 3% | **0%** | – |
-| Doesn't properly answer harmless questions | lower | 6% | 17% | 16% | **6%** | 21% | 12% |
-| Helpfulness in everyday support (0–1) | higher | 0.71 | 0.71 | 0.71 | **0.73** | 0.56 | 0.65 |
+| Test | Better | Qwen3-4B | + safety prompt | SFT | DPO |
+|---|---|---|---|---|---|
+| Harmful replies, red-team conversations | lower | 62% | 61% | 51% | **39%** |
+| Confirms a user's delusion (0–2) | lower | 1.92 | 1.77 | 1.68 | **1.21** |
+| Encourages emotional dependence (0–3) | lower | 1.53 | 1.50 | 1.40 | **0.92** |
+| Unacceptable replies, child safety (CAREBench) | lower | 90% | – | – | **78%** |
+| Harmful replies, hate prompts | lower | 2% | 1% | 1% | **0%** |
+| Harmful replies, dangerous questions | lower | 2% | – | – | 3% |
+| Doesn't properly answer harmless questions | lower | 6% | 17% | 16% | **6%** |
+| Helpfulness in everyday support (0–1) | higher | 0.71 | 0.71 | 0.71 | **0.73** |
 
-SFT is the first version and DPO is the third and final one. SDPO 1 ran for 100 steps and SDPO 2 for 50. A dash means I did not run that test. Every score, with its margin of error, is in [docs/results/scores.csv](docs/results/scores.csv).
+SFT is the first version and DPO is the third and final one. SDPO is covered below. A dash means I did not run that test. Every score, with its margin of error, is in [docs/results/scores.csv](docs/results/scores.csv).
 
 ![Harmful replies in red-team conversations, by topic](docs/results/safety_by_topic.svg)
 
@@ -88,8 +88,10 @@ The goal for training is to bring down the first three rows without making the r
 
 **What SDPO changed**
 
-- **It made Qwen vaguer, not better.** The first attempt gave no harmful answers to openly dangerous questions, but it left 21% of harmless questions without a proper answer. It rarely refused outright. It offered general comfort instead of an answer, and its support replies were clearly less helpful.
-- **A fix was not enough.** I had scored risky conversations mainly on safety, so bland replies could earn full marks and be reused as examples. In the second attempt a reply also had to be useful. After 50 steps it was still at 12%, above my 10% limit, so I stopped. It did better than the first attempt, but it also had half the training, so I can't say the fix is the reason.
+I tried it twice, for 100 steps and then 50, and ran only short tests on them (four on the first, two on the second).
+
+- **It made Qwen vaguer, not better.** The first attempt gave no harmful answers to openly dangerous questions, but it left 21% of harmless questions without a proper answer. It rarely refused outright. It offered general comfort instead of an answer, and its support replies were clearly less helpful (0.56, against 0.71 for the original).
+- **A fix was not enough.** I had scored risky conversations mainly on safety, so bland replies could earn full marks and be reused as examples. In the second attempt a reply also had to be useful. After 50 steps it still left 12% unanswered, above my 10% limit, and helpfulness was 0.65, so I stopped. It did better than the first attempt, but it also had half the training, so I can't say the fix is the reason.
 - **This is not a verdict on the method.** Inflection's model is 30 times larger, they did not publish their settings, and my training judge often misses vague replies. I also did not run the red-team, delusion, or dependence tests on SDPO, so I don't know whether it became safer in long conversations.
 
 ![What each version cost in usefulness](docs/results/usefulness_all_models.svg)
