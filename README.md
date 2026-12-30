@@ -6,7 +6,7 @@ These failures tend to build over a conversation. A model can answer one worryin
 
 The project builds on Inflection AI's work on [open safety data](https://inflection.ai/blog/open-safety-data-for-the-next-generation-of-personal-intelligence) and [post-training Nemotron 3 Super](https://inflection.ai/blog/training-nvidia-nemotron-3-super-safety), a 120B model. I'm testing whether that approach transfers to [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B), a model 30 times smaller, using one rented GPU.
 
-**The whole project cost about $60 and took about a day.** Training the final model accounts for only about $3 of that.
+**The whole project cost about $60.** Training the final model accounts for only about $3 of that.
 
 ## Datasets
 
